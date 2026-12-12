@@ -81,7 +81,7 @@ if __name__ == '__main__':
               [name for name in archive.namelist() if '/' not in name and name.endswith('.php')] == ['gq-content.php'])
     if SITE.exists():
         shutil.rmtree(SITE)
-    run(['composer', 'create-project', 'roots/bedrock', str(SITE), '1.31.7',
+    run(['composer', 'create-project', 'roots/bedrock', str(SITE), '1.32.0',
          '--no-install', '--no-scripts', '--no-interaction'])
     manifest = json.loads((SITE / 'composer.json').read_text())
     manifest['require']['roots/bedrock-autoloader'] = '1.1.0'
@@ -584,6 +584,6 @@ if __name__ == '__main__':
     print(wp('--version').stdout.strip())
     print('WordPress ' + wp('core', 'version').stdout.strip())
     locked = json.loads((SITE / 'composer.lock').read_text())
-    print('Bedrock project 1.31.7; SQLite integration 3.1.0; WPGraphQL 2.24.2')
+    print('Bedrock project 1.32.0; SQLite integration 3.1.0; WPGraphQL 2.24.2')
     for package in locked['packages']:
         print(package['name'] + ' ' + package['version'])
